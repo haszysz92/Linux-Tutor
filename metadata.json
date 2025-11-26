@@ -1,0 +1,5 @@
+{
+  "name": "Linux Tutor AI",
+  "description": "An interactive Linux learning application with a browser-based terminal simulator and Gemini AI-powered tutor.",
+  "requestFramePermissions": []
+}
