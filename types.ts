@@ -1,3 +1,4 @@
+
 export interface LessonStep {
   order: number;
   instruction: string;
@@ -57,7 +58,9 @@ export interface FileSystemNode {
 
 export interface AIExplanation {
   explanation: string;
-  output?: string;
+  syntax?: string;
+  flags?: { flag: string; description: string }[];
+  scenarios?: { description: string; output: string }[];
   tips?: string[];
   nextStep?: string;
   relatedCommands?: string[];

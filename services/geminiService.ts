@@ -1,3 +1,4 @@
+
 import { GoogleGenAI, GenerateContentResponse } from "@google/genai";
 import { AIExplanation } from '../types';
 
@@ -18,10 +19,20 @@ export class GeminiService {
       Wyjaśnij tę komendę w formacie JSON.
       Odpowiadaj ZAWSZE w języku POLSKIM.
       
+      Wymagam szczegółowego rozbicia na flagi (argumenty) i różne scenariusze użycia.
+
       Oczekiwany format JSON:
       {
-        "explanation": "krótkie wyjaśnienie co robi komenda",
-        "output": "przykładowe wyjście terminala (opcjonalne)",
+        "explanation": "krótkie, jasne wyjaśnienie co robi komenda",
+        "syntax": "podstawowa składnia np. ls [opcje] [plik]",
+        "flags": [
+           { "flag": "-a", "description": "krótki opis co robi ta flaga" },
+           { "flag": "--help", "description": "wyświetla pomoc" }
+        ],
+        "scenarios": [
+           { "description": "Użycie podstawowe", "output": "przykładowy output terminala" },
+           { "description": "Użycie z flagą X", "output": "inny przykładowy output" }
+        ],
         "tips": ["porada 1", "porada 2"],
         "nextStep": "sugestia co zrobić dalej",
         "relatedCommands": ["komenda1", "komenda2"]
